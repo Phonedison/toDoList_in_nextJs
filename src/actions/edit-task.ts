@@ -9,7 +9,7 @@ export interface EditProps {
 
 export const EditTask = async ({ idTask, newTask }: EditProps) => {
   try {
-    if (newTask) return;
+    if (!newTask.trim()) return;
 
     const editedTask = await prisma.tasks.update({
       where: { id: idTask },
