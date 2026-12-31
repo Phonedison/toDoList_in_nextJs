@@ -13,7 +13,7 @@ export const EditTask = async ({ idTask, newTask }: EditProps) => {
 
     const editedTask = await prisma.tasks.update({
       where: { id: idTask },
-      data: { task: newTask },
+      data: { task: newTask.trim() },
     });
     if (!editedTask) return;
   } catch (error) {
